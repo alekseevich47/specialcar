@@ -1,0 +1,10 @@
+{
+  "name": "specialcar",
+  "private": true,
+  "scripts": {
+    "test": "node --test apps/pocketbase/pb_hooks/lib/*.test.js",
+    "typecheck": "npm run typecheck --prefix apps/web",
+    "lint": "npm run lint --prefix apps/web",
+    "dev": "npm run dev --prefix apps/web"
+  }
+}

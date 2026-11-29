@@ -1,0 +1,222 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f6f4;
+  --card: #ffffff;
+  --ink: #14241b;
+  --muted: #5d6d64;
+  --line: #e1ebe4;
+  --green: #0e7a3d;
+  --green-dark: #0b5e2f;
+  --green-soft: #e5f6eb;
+  --danger: #b45309;
+  --shadow: 0 10px 30px rgba(20, 36, 27, 0.08);
+  --radius: 18px;
+  --nav: 74px;
+  font-family: "Segoe UI", "Noto Sans", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101612;
+  --card: #1a2420;
+  --ink: #f3f7f4;
+  --muted: #a8b7ae;
+  --line: #2a3830;
+  --green: #3dbe72;
+  --green-dark: #239456;
+  --green-soft: #163224;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+.app {
+  width: min(480px, 100%);
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--nav) + env(safe-area-inset-bottom));
+}
+.app.stack { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  padding: 12px 16px 8px;
+}
+h1, h2, p { margin: 0; }
+h1 { font-size: 22px; letter-spacing: -0.03em; }
+.muted { color: var(--muted); font-size: 14px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.wrap { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.search, .field, .area, .select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 14px;
+  padding: 12px 14px;
+  min-height: 48px;
+  outline: none;
+}
+.search:focus, .field:focus, .area:focus, .select:focus { border-color: var(--green); }
+.area { min-height: 120px; resize: vertical; }
+
+.suggest {
+  margin-top: 8px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.suggest button, .menu-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 12px 14px;
+  min-height: 44px;
+}
+.suggest button + button { border-top: 1px solid var(--line); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 8px 16px 16px;
+}
+.tile {
+  background: var(--card);
+  border: 0;
+  border-radius: var(--radius);
+  min-height: 104px;
+  padding: 12px 8px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.tile span { font-size: 12px; text-align: center; line-height: 1.25; }
+.icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  display: grid;
+  place-items: center;
+}
+
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 10px; }
+.chip {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 8px 12px;
+  min-height: 40px;
+  white-space: nowrap;
+}
+.chip.on { background: var(--green); color: white; border-color: var(--green); }
+
+.list { display: flex; flex-direction: column; gap: 12px; padding: 0 16px 16px; }
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.card .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
+.photo { aspect-ratio: 16/10; background: var(--green-soft); object-fit: cover; width: 100%; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 650;
+}
+.price { font-weight: 750; }
+.skeleton { height: 168px; border-radius: var(--radius); background: linear-gradient(90deg, var(--line), var(--card), var(--line)); background-size: 200% 100%; animation: shine 1.2s infinite; }
+@keyframes shine { to { background-position: -200% 0; } }
+
+.nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: min(480px, 100%);
+  height: calc(var(--nav) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  z-index: 10;
+}
+.nav a, .nav button {
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--muted);
+  min-height: 44px;
+}
+.nav a.active { color: var(--green-dark); font-weight: 700; }
+.plus {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 4px solid var(--bg);
+  background: var(--green);
+  color: white;
+  font-size: 34px;
+  line-height: 1;
+  margin-top: -28px;
+  box-shadow: var(--shadow);
+}
+
+.dock {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+}
+.btn {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--green);
+  color: white;
+  font-weight: 750;
+}
+.btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.btn.danger { background: transparent; color: var(--danger); }
+.screen { padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+.choice { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; min-height: 72px; }
+.choice.on { border-color: var(--green); background: var(--green-soft); }
+.gallery { display: flex; gap: 8px; overflow-x: auto; }
+.gallery img { width: 86%; border-radius: 16px; }
+.stars { color: #d69e2e; letter-spacing: 1px; }
+.error { background: #fff4e8; color: #9a3412; border-radius: 14px; padding: 12px; }
+:root[data-theme="dark"] .error { background: #3a2616; color: #fdba74; }
+.avatar { width: 72px; height: 72px; border-radius: 24px; background: var(--green-soft); object-fit: cover; }
+.back { border: 0; background: transparent; min-height: 44px; padding: 0; color: var(--green-dark); font-weight: 700; }
