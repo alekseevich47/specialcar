@@ -2658,7 +2658,7 @@
       "label": "Gate()",
       "file_type": "code",
       "source_file": "apps/web/src/App.tsx",
-      "source_location": "L107",
+      "source_location": "L114",
       "_origin": "ast",
       "id": "apps_web_src_app_gate",
       "community": 0,
@@ -2669,7 +2669,7 @@
       "label": "Consent()",
       "file_type": "code",
       "source_file": "apps/web/src/App.tsx",
-      "source_location": "L131",
+      "source_location": "L138",
       "_origin": "ast",
       "id": "apps_web_src_app_consent",
       "community": 0,
@@ -2683,8 +2683,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_web_src_i18n",
-      "community": 0,
-      "community_name": "App.tsx",
+      "community": 29,
+      "community_name": "main.tsx",
       "norm_label": "i18n.ts"
     },
     {
@@ -2694,8 +2694,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "apps_web_src_i18n_ru",
-      "community": 0,
-      "community_name": "App.tsx",
+      "community": 29,
+      "community_name": "main.tsx",
       "norm_label": "ru"
     },
     {
@@ -2705,8 +2705,8 @@
       "source_location": "L108",
       "_origin": "ast",
       "id": "apps_web_src_i18n_en",
-      "community": 0,
-      "community_name": "App.tsx",
+      "community": 29,
+      "community_name": "main.tsx",
       "norm_label": "en"
     },
     {
@@ -2716,8 +2716,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "apps_web_src_main",
-      "community": 0,
-      "community_name": "App.tsx",
+      "community": 29,
+      "community_name": "main.tsx",
       "norm_label": "main.tsx"
     },
     {
@@ -2727,8 +2727,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "apps_web_src_main_queryclient",
-      "community": 0,
-      "community_name": "App.tsx",
+      "community": 29,
+      "community_name": "main.tsx",
       "norm_label": "queryclient"
     },
     {
@@ -3128,10 +3128,21 @@
       "norm_label": "globals()"
     },
     {
-      "label": "readInit()",
+      "label": "maxInitFromHash()",
       "file_type": "code",
       "source_file": "apps/web/src/shared/messenger.ts",
       "source_location": "L43",
+      "_origin": "ast",
+      "id": "apps_web_src_shared_messenger_maxinitfromhash",
+      "community": 0,
+      "community_name": "App.tsx",
+      "norm_label": "maxinitfromhash()"
+    },
+    {
+      "label": "readInit()",
+      "file_type": "code",
+      "source_file": "apps/web/src/shared/messenger.ts",
+      "source_location": "L50",
       "_origin": "ast",
       "id": "apps_web_src_shared_messenger_readinit",
       "community": 0,
@@ -3139,10 +3150,21 @@
       "norm_label": "readinit()"
     },
     {
+      "label": "waitForInit()",
+      "file_type": "code",
+      "source_file": "apps/web/src/shared/messenger.ts",
+      "source_location": "L69",
+      "_origin": "ast",
+      "id": "apps_web_src_shared_messenger_waitforinit",
+      "community": 0,
+      "community_name": "App.tsx",
+      "norm_label": "waitforinit()"
+    },
+    {
       "label": "loadMaxBridge()",
       "file_type": "code",
       "source_file": "apps/web/src/shared/messenger.ts",
-      "source_location": "L61",
+      "source_location": "L88",
       "_origin": "ast",
       "id": "apps_web_src_shared_messenger_loadmaxbridge",
       "community": 0,
@@ -3153,7 +3175,7 @@
       "label": "messenger",
       "file_type": "code",
       "source_file": "apps/web/src/shared/messenger.ts",
-      "source_location": "L70",
+      "source_location": "L104",
       "_origin": "ast",
       "id": "apps_web_src_shared_messenger_messenger",
       "community": 0,
@@ -3164,7 +3186,7 @@
       "label": "compressImage()",
       "file_type": "code",
       "source_file": "apps/web/src/shared/messenger.ts",
-      "source_location": "L148",
+      "source_location": "L182",
       "_origin": "ast",
       "id": "apps_web_src_shared_messenger_compressimage",
       "community": 0,
@@ -8941,7 +8963,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/src/App.tsx",
-      "source_location": "L131",
+      "source_location": "L138",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_src_app",
@@ -8952,7 +8974,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/src/App.tsx",
-      "source_location": "L107",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_src_app",
@@ -9195,7 +9217,7 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_src_app",
-      "target": "apps_web_src_shared_messenger_readinit",
+      "target": "apps_web_src_shared_messenger_waitforinit",
       "confidence_score": 1.0
     },
     {
@@ -9264,11 +9286,11 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/src/App.tsx",
-      "source_location": "L45",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_src_app_app",
-      "target": "apps_web_src_shared_messenger_readinit"
+      "target": "apps_web_src_shared_messenger_waitforinit"
     },
     {
       "relation": "calls",
@@ -9300,7 +9322,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/src/App.tsx",
-      "source_location": "L109",
+      "source_location": "L116",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_src_app_gate",
@@ -10208,7 +10230,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/src/shared/messenger.ts",
-      "source_location": "L148",
+      "source_location": "L182",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_src_shared_messenger",
@@ -10230,7 +10252,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/src/shared/messenger.ts",
-      "source_location": "L61",
+      "source_location": "L88",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_src_shared_messenger",
@@ -10252,6 +10274,17 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/src/shared/messenger.ts",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "apps_web_src_shared_messenger",
+      "target": "apps_web_src_shared_messenger_maxinitfromhash",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/src/shared/messenger.ts",
       "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast",
@@ -10263,7 +10296,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/src/shared/messenger.ts",
-      "source_location": "L70",
+      "source_location": "L104",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_src_shared_messenger",
@@ -10285,7 +10318,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/src/shared/messenger.ts",
-      "source_location": "L43",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_src_shared_messenger",
@@ -10301,6 +10334,17 @@
       "_origin": "ast",
       "source": "apps_web_src_shared_messenger",
       "target": "apps_web_src_shared_messenger_tgwebapp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/src/shared/messenger.ts",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "apps_web_src_shared_messenger",
+      "target": "apps_web_src_shared_messenger_waitforinit",
       "confidence_score": 1.0
     },
     {
@@ -10320,7 +10364,19 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/src/shared/messenger.ts",
-      "source_location": "L53",
+      "source_location": "L90",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "apps_web_src_shared_messenger_loadmaxbridge",
+      "target": "apps_web_src_shared_messenger_globals",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/src/shared/messenger.ts",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_src_shared_messenger_readinit",
@@ -10332,11 +10388,59 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/src/shared/messenger.ts",
-      "source_location": "L62",
+      "source_location": "L90",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "apps_web_src_shared_messenger_loadmaxbridge",
+      "target": "apps_web_src_shared_messenger_maxinitfromhash",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/src/shared/messenger.ts",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "apps_web_src_shared_messenger_readinit",
+      "target": "apps_web_src_shared_messenger_maxinitfromhash",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/src/shared/messenger.ts",
+      "source_location": "L89",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_src_shared_messenger_loadmaxbridge",
       "target": "apps_web_src_shared_messenger_readinit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/src/shared/messenger.ts",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "apps_web_src_shared_messenger_waitforinit",
+      "target": "apps_web_src_shared_messenger_readinit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/src/shared/messenger.ts",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "apps_web_src_shared_messenger_loadmaxbridge",
+      "target": "apps_web_src_shared_messenger_waitforinit",
       "confidence_score": 1.0
     },
     {
@@ -11435,5 +11539,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "a66ed31c9b5fdd795b471a6460d2f9ef35b7dbf2"
+  "built_at_commit": "ffc6b8838a08ab5b2d8794ae9b98116023435c84"
 }

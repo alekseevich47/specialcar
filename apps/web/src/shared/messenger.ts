@@ -40,6 +40,13 @@ function globals() {
   return { tg: w.Telegram?.WebApp, max: w.WebApp };
 }
 
+function maxInitFromHash(): string {
+  const hash = window.location.hash.replace(/^#/, "");
+  if (!hash) return "";
+  // URLSearchParams already decodes once; value is the initData query string.
+  return new URLSearchParams(hash).get("WebAppData") || "";
+}
+
 export function readInit(): { platform: Platform; initData: string } {
   try {
     init();
@@ -53,18 +60,45 @@ export function readInit(): { platform: Platform; initData: string } {
     telegramData = globals().tg?.initData || "";
   }
   if (telegramData) return { platform: "tg", initData: telegramData };
-  const maxData = globals().max?.initData || "";
+  const maxData = globals().max?.initData || maxInitFromHash();
   if (maxData) return { platform: "max", initData: maxData };
   return { platform: "none", initData: "" };
 }
 
-export function loadMaxBridge() {
-  if (readInit().platform === "tg") return;
-  if (document.querySelector("script[data-max-bridge]")) return;
-  const script = document.createElement("script");
-  script.src = "https://st.max.ru/js/max-web-app.js";
-  script.dataset.maxBridge = "1";
-  document.head.appendChild(script);
+/** Wait until MAX/Telegram initData appears (bridge scripts may settle after first paint). */
+export function waitForInit(timeoutMs = 4000): Promise<{ platform: Platform; initData: string }> {
+  return new Promise((resolve) => {
+    const started = Date.now();
+    const tick = () => {
+      const init = readInit();
+      if (init.platform !== "none") {
+        resolve(init);
+        return;
+      }
+      if (Date.now() - started >= timeoutMs) {
+        resolve(init);
+        return;
+      }
+      window.setTimeout(tick, 100);
+    };
+    tick();
+  });
+}
+
+export function loadMaxBridge(): Promise<void> {
+  if (readInit().platform === "tg") return Promise.resolve();
+  if (globals().max?.initData || maxInitFromHash()) return Promise.resolve();
+  if (document.querySelector("script[src*='max-web-app.js']")) {
+    return waitForInit(1500).then(() => undefined);
+  }
+  return new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = "https://st.max.ru/js/max-web-app.js";
+    script.dataset.maxBridge = "1";
+    script.onload = () => resolve();
+    script.onerror = () => resolve();
+    document.head.appendChild(script);
+  });
 }
 
 export const messenger = {

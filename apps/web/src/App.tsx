@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { api, bindAuth } from "./shared/api";
-import { loadMaxBridge, messenger, readInit } from "./shared/messenger";
+import { loadMaxBridge, messenger, waitForInit } from "./shared/messenger";
 import { useSession } from "./shared/session";
 import { CreatePage } from "./pages/CreatePage";
 import { HomePage } from "./pages/HomePage";
@@ -30,8 +30,7 @@ export function App() {
 
   useEffect(() => {
     bindAuth(() => useSession.getState().token, () => useSession.getState().clear());
-    loadMaxBridge();
-    messenger.ready();
+    void loadMaxBridge().then(() => messenger.ready());
   }, []);
 
   const me = useQuery({
@@ -41,11 +40,19 @@ export function App() {
   });
 
   useEffect(() => {
-    if (!token) {
-      const init = readInit();
-      if (init.platform === "none") return;
-      void api.auth({ platform: init.platform, initData: init.initData }).then((res) => setToken(res.token));
-    }
+    if (token) return;
+    let cancelled = false;
+    void (async () => {
+      await loadMaxBridge();
+      const init = await waitForInit(4000);
+      if (cancelled || init.platform === "none") return;
+      messenger.ready();
+      const res = await api.auth({ platform: init.platform, initData: init.initData });
+      if (!cancelled) setToken(res.token);
+    })().catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
   }, [token, setToken]);
 
   useEffect(() => {

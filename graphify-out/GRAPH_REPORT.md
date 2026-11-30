@@ -1,16 +1,16 @@
 # Graph Report - specialcar  (2026-11-30)
 
 ## Corpus Check
-- 48 files · ~27,526 words
+- 48 files · ~27,713 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 397 nodes · 611 edges · 29 communities (24 shown, 5 thin omitted)
+- 399 nodes · 618 edges · 30 communities (25 shown, 5 thin omitted)
 - Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 51 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a66ed31c`
+- Built from commit: `ffc6b883`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -39,6 +39,7 @@
 - main.pb.js
 - vite-env.d.ts
 - backup.sh
+- main.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `g()` - 20 edges
@@ -67,11 +68,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (29 total, 5 thin omitted)
+## Communities (30 total, 5 thin omitted)
 
 ### Community 0 - "App.tsx"
-Cohesion: 0.06
-Nodes (48): App(), Gate(), tabs, en, ru, queryClient, CreatePage(), schema (+40 more)
+Cohesion: 0.07
+Nodes (47): App(), Gate(), tabs, CreatePage(), schema, HomePage(), ICONS, patch() (+39 more)
 
 ### Community 1 - "routes.js"
 Cohesion: 0.06
@@ -156,6 +157,10 @@ Nodes (5): name, private, scripts, start, type
 Cohesion: 0.60
 Nodes (4): addMonths(), evaluatePaymentEvent(), { PLANS }, subscriptionRange()
 
+### Community 29 - "main.tsx"
+Cohesion: 0.40
+Nodes (3): en, ru, queryClient
+
 ## Knowledge Gaps
 - **178 isolated node(s):** `name`, `private`, `type`, `start`, `port` (+173 more)
   These have ≤1 connection - possible missing edges or undocumented components.
@@ -169,7 +174,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `name`, `private`, `type` to the rest of the system?**
   _178 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `App.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.06196291270918137 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06845238095238096 - nodes in this community are weakly interconnected._
 - **Should `routes.js` be split into smaller, more focused modules?**
   _Cohesion score 0.059227921734531994 - nodes in this community are weakly interconnected._
 - **Should `СпецТехника — мини-приложение для MAX и Telegram` be split into smaller, more focused modules?**

@@ -27,5 +27,6 @@
   "25": "backup.sh",
   "26": "bootstrap.js",
   "27": "reencode.mjs",
-  "28": "vite.config.ts"
+  "28": "vite.config.ts",
+  "29": "main.tsx"
 }
