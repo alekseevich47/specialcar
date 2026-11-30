@@ -2,7 +2,8 @@
 	admin off
 }
 
-{$APP_DOMAIN:localhost} {
+# TLS terminates at host nginx; this Caddy only serves HTTP (e.g. :8098).
+http://{$APP_DOMAIN:localhost} {
 	encode gzip
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"

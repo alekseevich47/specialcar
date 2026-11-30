@@ -50,7 +50,7 @@ export REENCODE_SCRIPT=$PWD/apps/pocketbase/tools/reencode.mjs
 docker compose up --build
 ```
 
-Caddy отдаёт собранный фронт и проксирует `/api` на PocketBase. `/_/` открыт только с частных сетей. Порт PocketBase наружу не публикуется.
+Контейнерный Caddy отдаёт фронт и `/api` по **HTTP** на `127.0.0.1:8098`. TLS и публичные 80/443 — на хостовом nginx (SNI → `127.0.0.1:8443`, прокси на `:8098`). `/_/` открыт только с частных сетей. Порт PocketBase наружу не публикуется.
 
 ## Telegram
 
